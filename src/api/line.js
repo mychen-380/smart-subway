@@ -64,3 +64,15 @@ export const getWeather = async () => {
   console.log(data)
   return data
 }
+
+// export const getPositon = (lineName, stationName) => {
+//   const targetLine = subLineData.value.find((l) => l.name === lineName)
+//   const { position } = targetLine.stationsList.find(
+//     (s) => s.name === stationName
+//   )
+//   return `${position.lng},${position.lat}`
+// }
+
+// // 从lineData中获取坐标信息
+// params.origin = getPositon(start[0], start[1])
+// params.destination = getPositon(end[0], end[1])

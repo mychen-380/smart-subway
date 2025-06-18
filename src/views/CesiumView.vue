@@ -7,7 +7,6 @@
 <script setup>
 import * as Cesium from 'cesium'
 import { onMounted, markRaw } from 'vue'
-import app from '../main'
 import {
   initViewer,
   setScene,
@@ -16,7 +15,6 @@ import {
   flyToDefaultView,
 } from '@/cesiumTools/sceneManager'
 import { useLineData } from '@/store'
-import { getWeather } from '@/api/line.js'
 
 const lineDataStore = useLineData()
 
@@ -26,22 +24,25 @@ Cesium.Ion.defaultAccessToken =
 
 onMounted(async () => {
   const viewer = initViewer('cesium-viewer')
-  const data = await getWeather()
-  console.log(data)
 
+  lineDataStore.setViewer(markRaw(viewer))
   setScene(viewer)
+
+  // 先飞行到默认视角，不等待模型加载
   flyToDefaultView(viewer)
+
   const modelUrls = [
     {
       url: 'http://localhost:666/public/wuhan/tileset.json',
       options: {},
     },
   ]
-  lineDataStore.setViewer(markRaw(viewer))
   // 加载多个3dtiles
   await loadTilesets(viewer, modelUrls, (tilesets) => {
-    handleDefaultModelEffect(tilesets[0])
-    lineDataStore.setTileset(markRaw(tilesets[0]))
+    if (tilesets && tilesets[0]) {
+      handleDefaultModelEffect(tilesets[0])
+      lineDataStore.setTileset(markRaw(tilesets[0]))
+    }
   })
 })
 </script>

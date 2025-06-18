@@ -175,7 +175,7 @@ export const handleDefaultModelEffect = (tile) => {
 export const flyToDefaultView = (viewer) => {
   viewer.camera.flyTo({
     destination: Cesium.Cartesian3.fromDegrees(113.95, 30.19, 34000),
-    duration: 2,
+    duration: 3,
     orientation: {
       heading: Cesium.Math.toRadians(35.0),
       pitch: Cesium.Math.toRadians(-37.0),
