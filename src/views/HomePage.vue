@@ -1,6 +1,7 @@
 <template>
   <div class="home">
     <Header />
+    <MainCard />
     <Footer />
   </div>
 </template>
@@ -8,6 +9,7 @@
 <script setup>
 import Header from '../components/Header.vue'
 import Footer from '../components/Footer.vue'
+import MainCard from '../components/mainCard.vue'
 </script>
 
 <style scoped>

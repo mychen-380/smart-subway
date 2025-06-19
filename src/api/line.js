@@ -1,4 +1,5 @@
 import api from './request'
+import _ from 'lodash'
 import { lineColors } from '@/store/staticData'
 import { CoordTransform } from '@/cesiumTools/mapPlugin.js'
 
@@ -37,6 +38,38 @@ export const getLine = async (params) => {
           })
         }
 
+        // 进一步处理数据，将路径上与站点最接近的点，标记为站点路径
+        let currentPoint = null
+        item.paths = item.paths.map((path, index) => {
+          const { lng: lngPath, lat: latPath } = path
+          const samePoint = item.stationsList.find((station) => {
+            const {
+              position: { lng, lat },
+            } = station
+            if (
+              lng.toFixed(3) === lngPath.toFixed(3) &&
+              lat.toFixed(3) === latPath.toFixed(3)
+            ) {
+              return true
+            } else {
+              return false
+            }
+          })
+          if (samePoint) {
+            currentPoint = samePoint.name
+            return {
+              ...path,
+              name: samePoint.name,
+            }
+          } else {
+            return {
+              ...path,
+              name: `${currentPoint}-${index}`,
+            }
+          }
+        })
+        item.paths = _.uniqBy(item.paths, (item) => item.name)
+
         return item
       })
       return result
@@ -64,15 +97,3 @@ export const getWeather = async () => {
   console.log(data)
   return data
 }
-
-// export const getPositon = (lineName, stationName) => {
-//   const targetLine = subLineData.value.find((l) => l.name === lineName)
-//   const { position } = targetLine.stationsList.find(
-//     (s) => s.name === stationName
-//   )
-//   return `${position.lng},${position.lat}`
-// }
-
-// // 从lineData中获取坐标信息
-// params.origin = getPositon(start[0], start[1])
-// params.destination = getPositon(end[0], end[1])
