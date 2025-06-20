@@ -113,6 +113,7 @@ export const useLineData = defineStore('lineData', {
     },
   },
 })
+
 // 由于lineData的state是异步的，所以需要监听action来获取数据
 export const watchLineData = (actionName = 'setData') => {
   // $onAction 监听pinia state中的数据变化

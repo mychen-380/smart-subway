@@ -1,7 +1,7 @@
 const menus = [
   {
     name: '实时轨迹',
-    path: '/current_route',
+    path: '/current_track',
     isActive: false,
   },
   {
@@ -16,7 +16,7 @@ const menus = [
   },
   {
     name: '发展历程',
-    path: '/progress_history',
+    path: '/develop_history',
     isActive: false,
   },
   {

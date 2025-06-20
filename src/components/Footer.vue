@@ -29,16 +29,15 @@ const menus = ref(menusData)
 // 监听路由变化，更新菜单项的激活状态
 watch(router.currentRoute, (value) => {
   // 遍历并更新菜单项的激活状态
-  menus.value = menus.value.map((n) => {
-    if (n.path === value.path) {
-      // 当前路由路径匹配时，设置为激活状态
-      console.log('当前激活的菜单项:', n)
-      n.isActive = true
+  menus.value = menus.value.map((obj) => {
+    if (obj.path === value.path) {
+      // 当前路由路径匹配时,设置为激活状态,添加高亮效果
+      obj.isActive = true
     } else {
       // 其他菜单项设置为非激活状态
-      n.isActive = false
+      obj.isActive = false
     }
-    return n
+    return obj
   })
 })
 </script>

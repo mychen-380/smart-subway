@@ -2,8 +2,16 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
   {
-    path: '/current_route',
-    component: () => import('../views/CurrentRoute.vue'),
+    path: '/current_track',
+    component: () => import('../views/CurrentTrack.vue'),
+  },
+  {
+    path: '/key_activity',
+    component: () => import('../views/KeyActivity.vue'),
+  },
+  {
+    path: '/develop_history',
+    component: () => import('../views/DevelopHistory.vue'),
   },
 ]
 

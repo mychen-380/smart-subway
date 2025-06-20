@@ -12,7 +12,7 @@ api.interceptors.request.use(
   },
   (err) => {
     // 请求发生错误时的相关处理 抛出错误
-    Promise.reject(err)
+    Promise.reject('请求失败：', err)
   }
 )
 
